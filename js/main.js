@@ -5,7 +5,7 @@ const TOKEN_NAME = 'Quantum Pepe';
 const TICKER = '$QEPE';
 const CHAIN = 'Ethereum Mainnet';          // chain ID 1, Uniswap V4
 const CONTRACT_ADDRESS = '0x7259C7a48cF3175b051C0B8806a430FF20F3358d';
-const X_URL = '';                          // e.g. 'https://x.com/yourhandle'  (empty = button hidden)
+const X_URL = 'https://x.com/QUPE_MEME';                          // e.g. 'https://x.com/yourhandle'  (empty = button hidden)
 const TELEGRAM_URL = '';                   // e.g. 'https://t.me/yourgroup'    (empty = button hidden)
 
 const BUY_URL      = CONTRACT_ADDRESS ? 'https://app.uniswap.org/swap?chain=ethereum&inputCurrency=ETH&outputCurrency=' + CONTRACT_ADDRESS : '';
