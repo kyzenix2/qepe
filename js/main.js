@@ -81,7 +81,7 @@ function copyCA(btn) {
 
 /* ── ticker tapes ────────────────────────────────────────── */
 function buildTape(el, items) {
-  const html = items.map((t) => '<span class="tape-item">' + t + '</span><svg class="tape-frog" aria-hidden="true"><use href="#pepe-alive"/></svg>').join('');
+  const html = items.map((t) => '<span class="tape-item">' + t + '</span><svg class="tape-dot" aria-hidden="true"><use href="#i-dot"/></svg>').join('');
   el.innerHTML = '<div class="tape-track">' + html + html + html + html + '</div>';
 }
 
@@ -219,11 +219,41 @@ function nav() {
   $$('a', m).forEach((a) => a.addEventListener('click', () => { m.classList.remove('open'); b.setAttribute('aria-expanded', false); }));
 }
 
+/* ── glass spotlight + scroll progress ───────────────────── */
+function fx() {
+  if (calm) return;
+  document.addEventListener('pointermove', (e) => {
+    const g = e.target.closest && e.target.closest('.glass');
+    if (!g) return;
+    const r = g.getBoundingClientRect();
+    g.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+    g.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  }, { passive: true });
+  const bar = $('#progress');
+  const upd = () => { const h = document.documentElement.scrollHeight - innerHeight; bar.style.transform = 'scaleX(' + (h > 0 ? Math.min(1, scrollY / h) : 0) + ')'; };
+  addEventListener('scroll', upd, { passive: true }); upd();
+}
+
+/* ── glass spotlight + scroll progress ───────────────────── */
+function fx() {
+  if (calm) return;
+  document.addEventListener('pointermove', (e) => {
+    const g = e.target.closest && e.target.closest('.glass');
+    if (!g) return;
+    const r = g.getBoundingClientRect();
+    g.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+    g.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  }, { passive: true });
+  const bar = $('#progress');
+  const upd = () => { const h = document.documentElement.scrollHeight - innerHeight; bar.style.transform = 'scaleX(' + (h > 0 ? Math.min(1, scrollY / h) : 0) + ')'; };
+  addEventListener('scroll', upd, { passive: true }); upd();
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   applyConfig();
   buildTape($('#tapeA'), TAPE_A); buildTape($('#tapeB'), TAPE_B);
   $$('[data-copy]').forEach((b) => b.addEventListener('click', () => copyCA(b)));
   $$('[data-observe]').forEach((b) => b.addEventListener('click', observe));
   $('#year').textContent = new Date().getFullYear();
-  nav(); reveal(); typeTerm(); startStatsRefresh(); loadSupply();
+  nav(); reveal(); fx(); typeTerm(); startStatsRefresh(); loadSupply();
 });
